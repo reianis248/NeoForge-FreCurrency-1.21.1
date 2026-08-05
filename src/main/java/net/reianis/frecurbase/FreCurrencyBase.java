@@ -1,22 +1,12 @@
-package net.reianis.frecur;
+package net.reianis.frecurbase;
 
-import net.reianis.frecur.item.FreCoins;
+import net.reianis.frecurbase.item.CurIngredients;
+import net.reianis.frecurbase.item.FreCoins;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
@@ -26,21 +16,17 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
-@Mod(FreCurrency.MOD_ID)
-public class FreCurrency {
+@Mod(FreCurrencyBase.MOD_ID)
+public class FreCurrencyBase {
     // Define mod id in a common place for everything to reference
-    public static final String MOD_ID = "frecur";
+    public static final String MOD_ID = "frecurbase";
     public static final Logger LOGGER = LogUtils.getLogger();
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
-    public FreCurrency(IEventBus modEventBus, ModContainer modContainer) {
+    public FreCurrencyBase(IEventBus modEventBus, ModContainer modContainer) {
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
 
@@ -50,6 +36,7 @@ public class FreCurrency {
         NeoForge.EVENT_BUS.register(this);
 
         FreCoins.register(modEventBus);
+        CurIngredients.register(modEventBus);
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
@@ -65,12 +52,14 @@ public class FreCurrency {
     // Add the example block item to the building blocks tab
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(CurIngredients.CRUDE_BRASS);
+            event.accept(CurIngredients.CHUNK_OF_CRUDE_BRASS);
+            event.accept(CurIngredients.HUGE_CHUNK_OF_CRUDE_BRASS);
+
+            event.accept(FreCoins.FRECURR);
             event.accept(FreCoins.ONE_FRITZ);
             event.accept(FreCoins.TWO_FRITZ);
             event.accept(FreCoins.FIVE_FRITZ);
-            event.accept(FreCoins.TEN_FRITZ);
-            event.accept(FreCoins.TWENTY_FRITZ);
-            event.accept(FreCoins.FIFTY_FRITZ);
         }
     }
 

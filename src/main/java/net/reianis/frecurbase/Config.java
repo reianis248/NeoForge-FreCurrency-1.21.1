@@ -1,4 +1,4 @@
-package net.reianis.frecur;
+package net.reianis.frecurbase;
 
 import java.util.List;
 

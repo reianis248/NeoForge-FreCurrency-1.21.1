@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "frecurbase:crude_brass"
+    },
+    {
+      "item": "frecurbase:crude_brass"
+    },
+    {
+      "item": "frecurbase:crude_brass"
+    }
+  ],
+  "result": {
+    "id": "frecurbase:chunk_of_crude_brass",
+    "count": 1
+  }
+}

@@ -1,4 +1,4 @@
-package net.reianis.frecur;
+package net.reianis.frecurbase;
 
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
@@ -11,11 +11,11 @@ import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
 // This class will not load on dedicated servers. Accessing client side code from here is safe.
-@Mod(value = FreCurrency.MOD_ID, dist = Dist.CLIENT)
+@Mod(value = FreCurrencyBase.MOD_ID, dist = Dist.CLIENT)
 // You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent
-@EventBusSubscriber(modid = FreCurrency.MOD_ID, value = Dist.CLIENT)
-public class FreCurrencyClient {
-    public FreCurrencyClient(ModContainer container) {
+@EventBusSubscriber(modid = FreCurrencyBase.MOD_ID, value = Dist.CLIENT)
+public class FreCurrencyBaseClient {
+    public FreCurrencyBaseClient(ModContainer container) {
         // Allows NeoForge to create a config screen for this mod's configs.
         // The config screen is accessed by going to the Mods screen > clicking on your mod > clicking on config.
         // Do not forget to add translations for your config options to the en_us.json file.
@@ -25,7 +25,7 @@ public class FreCurrencyClient {
     @SubscribeEvent
     static void onClientSetup(FMLClientSetupEvent event) {
         // Some client setup code
-        FreCurrency.LOGGER.info("HELLO FROM CLIENT SETUP");
-        FreCurrency.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
+        FreCurrencyBase.LOGGER.info("HELLO FROM CLIENT SETUP");
+        FreCurrencyBase.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
     }
 }

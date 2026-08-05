@@ -1,0 +1,14 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "frecurbase:chunk_of_crude_brass"
+    }
+  ],
+  "results": [
+    {
+      "id": "frecurbase:two_fritz",
+      "count": 3
+    }
+  ]
+}

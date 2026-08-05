@@ -1,0 +1,14 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "frecurbase:crude_brass"
+    }
+  ],
+  "results": [
+    {
+      "id": "frecurbase:one_fritz",
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "frecurbase:one_fritz"
+    },
+    {
+      "item": "frecurbase:two_fritz"
+    },
+    {
+      "item": "frecurbase:five_fritz"
+    }
+  ],
+  "result": {
+    "id": "frecurbase:frecurr",
+    "count": 1
+  }
+}
